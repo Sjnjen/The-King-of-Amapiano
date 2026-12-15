@@ -11,6 +11,9 @@ export default function Admin() {
   const load = async () => {
     if (!supabase) return;
     const { data } = await supabase.from('music_submissions').select('id,artist_name,song_title,status,email,created_at,genre,description,audio_path,cover_path').order('created_at', { ascending: false }).limit(100);
+    if (!supabase) {
+  throw new Error('Supabase is not configured. Check your environment variables.');
+}
     const enriched = await Promise.all((data ?? []).map(async (row: any) => {
       const [audio, cover] = await Promise.all([
         row.audio_path ? supabase.storage.from('submissions').createSignedUrl(row.audio_path, 3600) : Promise.resolve({ data: null }),
