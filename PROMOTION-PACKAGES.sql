@@ -1,0 +1,25 @@
+-- TKA PROMOTION PACKAGE SETUP
+-- Run only after deciding the actual package names, inclusions, prices and durations.
+-- The public Promote page automatically displays every active package.
+-- Amounts are in cents: R150.00 = 15000.
+-- Do not promise guaranteed streams, followers, chart positions or engagement.
+
+-- Example template: duplicate and replace every placeholder before running.
+-- INSERT INTO public.promotion_packages
+--   (name, description, price_cents, currency, features, duration_days, active)
+-- VALUES
+--   ('REPLACE WITH PACKAGE NAME',
+--    'REPLACE WITH A CLEAR DESCRIPTION OF THE SERVICE',
+--    0,
+--    'ZAR',
+--    '["REPLACE WITH DELIVERABLE 1", "REPLACE WITH DELIVERABLE 2"]'::jsonb,
+--    7,
+--    false);
+
+-- To publish a package after confirming its price and deliverables:
+-- UPDATE public.promotion_packages
+-- SET price_cents = 15000,
+--     features = '["Confirmed deliverable 1", "Confirmed deliverable 2"]'::jsonb,
+--     duration_days = 7,
+--     active = true
+-- WHERE name = 'YOUR EXACT PACKAGE NAME';

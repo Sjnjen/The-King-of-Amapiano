@@ -1,0 +1,13 @@
+
+.cg{margin:8px 0 48px}
+.cg h2{margin-bottom:4px}
+.cg > p{margin:0 0 18px}
+.cg-grid{columns:2;column-gap:14px}
+@media(min-width:700px){.cg-grid{columns:3}}
+@media(min-width:1000px){.cg-grid{columns:4}}
+.cg figure{margin:0 0 14px;break-inside:avoid;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);position:relative;transition:border-color .3s,box-shadow .3s}
+.cg figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--p) 35%,transparent));opacity:0;transition:opacity .4s;pointer-events:none}
+.cg figure:hover{border-color:var(--p);box-shadow:0 14px 40px -18px var(--p)}
+.cg figure:hover::after{opacity:1}
+.cg img,.cg svg{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cg figure:hover img,.cg figure:hover svg{transform:scale(1.04)}
